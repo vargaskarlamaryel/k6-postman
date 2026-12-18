@@ -1,0 +1,54 @@
+     █ 04 Pruebas negativas
+
+       ✓ login con clave incorrecta: status 400
+       ✓ me sin token: status 401
+       ✓ producto inexistente: status 404
+
+     █ 01 Autenticacion
+
+       ✓ login: status 200
+       ✓ login: devuelve accessToken
+       ✓ me: status 200
+       ✓ me: el usuario coincide con el del login
+
+     █ 02 Catalogo
+
+       ✓ lista: status 200
+       ✓ lista: trae 5 productos
+       ✓ detalle: status 200
+       ✓ detalle: el id coincide con el de la lista
+       ✓ detalle: el precio es numerico
+
+     █ 03 Carrito
+
+       ✓ carrito: status 200 o 201
+       ✓ carrito: pertenece al usuario autenticado
+       ✓ carrito: contiene el producto elegido
+       ✓ carrito: la cantidad es la solicitada
+       ✓ carrito: el precio coincide con el catalogo
+
+   ✓ checks.........................: 100.00% ✓ 2916      ✗ 0   
+     data_received..................: 3.0 MB  59 kB/s
+     data_sent......................: 300 kB  5.9 kB/s
+   ✓ fallas_integracion.............: 0       0/s
+     group_duration.................: avg=193.54ms min=48.26ms med=152.74ms max=1.81s    p(90)=305.59ms p(95)=373.37ms
+     http_req_blocked...............: avg=1.21ms   min=0s      med=0s       max=136.34ms p(90)=0s       p(95)=0s      
+     http_req_connecting............: avg=519.14µs min=0s      med=0s       max=60.76ms  p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=104.44ms min=41.39ms med=77ms     max=1.44s    p(90)=177.34ms p(95)=217.26ms
+       { expected_response:true }...: avg=104.44ms min=41.39ms med=77ms     max=1.44s    p(90)=177.34ms p(95)=217.26ms
+     ✓ { modulo:auth }..............: avg=140.32ms min=55.67ms med=121.56ms max=1.44s    p(90)=213.33ms p(95)=241.52ms
+     ✓ { modulo:carrito }...........: avg=77.44ms  min=48.26ms med=75.3ms   max=230.08ms p(90)=95.37ms  p(95)=102.39ms
+     ✓ { modulo:catalogo }..........: avg=73.92ms  min=41.39ms med=63.97ms  max=872.4ms  p(90)=95.14ms  p(95)=110.27ms
+   ✓ http_req_failed................: 0.00%   ✓ 0         ✗ 1188
+     http_req_receiving.............: avg=806.47µs min=0s      med=0s       max=49.81ms  p(90)=2.21ms   p(95)=4.47ms  
+     http_req_sending...............: avg=364.23µs min=0s      med=385.25µs max=20.54ms  p(90)=762.74µs p(95)=1ms     
+     http_req_tls_handshaking.......: avg=692.65µs min=0s      med=0s       max=79.67ms  p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=103.27ms min=36.67ms med=75.93ms  max=1.43s    p(90)=176.83ms p(95)=216.84ms
+     http_reqs......................: 1188    23.369313/s
+     iteration_duration.............: avg=1.47s    min=1.22s   med=1.43s    max=3.06s    p(90)=1.63s    p(95)=1.9s    
+     iterations.....................: 268     5.271865/s
+     tiempo_auth_ms.................: avg=147.63ms min=57.17ms med=125.41ms max=1.44s    p(90)=223.04ms p(95)=260.89ms
+     tiempo_carrito_ms..............: avg=77.44ms  min=48.26ms med=75.3ms   max=230.08ms p(90)=95.37ms  p(95)=102.39ms
+     tiempo_catalogo_ms.............: avg=74.34ms  min=41.39ms med=65.18ms  max=872.4ms  p(90)=95.51ms  p(95)=109.3ms 
+     vus............................: 4       min=2       max=12
+     vus_max........................: 12      min=12      max=12
